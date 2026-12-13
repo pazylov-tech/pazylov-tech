@@ -1,16 +1,13 @@
-## Hi there 👋
+# Hi, I'm Toichubek 👋
 
-<!--
-**pazylov-tech/pazylov-tech** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Software engineer in Bishkek. **Welcome to my professional journey.**
 
-Here are some ideas to get you started:
+### What I'm building
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **ReadMeet**: *A novel way to connect.* A social app for book lovers.
+- **Solo**: *Welcome to the System!* Quests, levels and ranks for real life, inspired by Solo Leveling.
+- **AUCA Connect**: *A unified iOS campus app.* All AUCA services in one place.
+
+### Find me
+
+[Website](https://pazylov.is-a.dev) · [LinkedIn](https://www.linkedin.com/in/toichubek-pazylov) · [Telegram](https://t.me/pazylovt) · [Instagram](https://www.instagram.com/pazylovv.t/)

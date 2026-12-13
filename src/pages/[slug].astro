@@ -1,0 +1,19 @@
+---
+// Temporary "coming soon" pages. Once a real page exists (e.g. about.astro),
+// remove its slug from this list.
+import Base from '../layouts/Base.astro';
+import Soon from '../components/Soon.astro';
+import { useTranslations } from '../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { slug: 'about' } }, { params: { slug: 'projects' } }, { params: { slug: 'wallpapers' } }];
+}
+
+const { slug } = Astro.params as { slug: 'about' | 'projects' | 'wallpapers' };
+const t = useTranslations('en');
+const titles = { about: t('nav.about'), projects: t('nav.projects'), wallpapers: t('wp.eyebrow') };
+---
+
+<Base lang="en" slug={slug} title={titles[slug]}>
+  <Soon lang="en" title={titles[slug]} />
+</Base>

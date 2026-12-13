@@ -1,0 +1,28 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <span>© {year} {t('site.title')}</span>
+  <span class="mono">pazylov.is-a.dev</span>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--subtle);
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+</style>
