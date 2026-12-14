@@ -5,7 +5,7 @@
 
 ### Welcome to my GitHub
 
-I'm **Toichubek Pazylov**, an iOS developer from Bishkek, Kyrgyzstan. 🎓 Software Engineering graduate of the **American University of Central Asia (AUCA)**.
+I'm **Toichubek Pazylov**, a Software Engineering graduate of the **American University of Central Asia (AUCA)** 🎓
 
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-0A84FF?style=flat-square&logo=swift&logoColor=white)

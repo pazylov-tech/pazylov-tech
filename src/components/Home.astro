@@ -95,10 +95,12 @@ const photoTilts = [-3, 2, -1.5, 2.5, -2];
     <p>{t('wp.text')}</p>
     <span class="wp-cta">{t('wp.cta')} <span aria-hidden="true">→</span></span>
   </div>
-  <div class="wp-phones" aria-hidden="true">
-    <div class="phone phone-left">{t('wp.item')} 1</div>
-    <div class="phone phone-mid">{t('wp.item')} 2</div>
-    <div class="phone phone-right">{t('wp.item')} 3</div>
+  <div class="wp-previews" aria-hidden="true">
+    <div class="wp-stack">
+      <div class="shot shot-1">{t('wp.item')} 1</div>
+      <div class="shot shot-2">{t('wp.item')} 2</div>
+      <div class="shot shot-3">{t('wp.item')} 3</div>
+    </div>
   </div>
 </a>
 
@@ -286,19 +288,26 @@ const photoTilts = [-3, 2, -1.5, 2.5, -2];
     transform: translateX(3px);
   }
 
-  .wp-phones {
+  /* Landscape (16:10) wallpaper previews, stacked like screens */
+  .wp-previews {
     flex: 1 1 300px;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 12px 0;
   }
-  .phone {
-    width: 130px;
-    aspect-ratio: 9 / 16;
-    border-radius: 16px;
+  .wp-stack {
+    position: relative;
+    width: 360px;
+    height: 250px;
+    flex: none;
+  }
+  .shot {
+    position: absolute;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
     background: var(--tile);
-    border: 1px solid var(--line2);
+    border: 1px solid var(--line3);
     color: var(--subtle);
     font-size: 11px;
     display: flex;
@@ -306,41 +315,46 @@ const photoTilts = [-3, 2, -1.5, 2.5, -2];
     justify-content: center;
     transition: transform 0.5s var(--ease-out);
   }
-  .phone-left {
-    transform: rotate(-8deg) translateX(24px);
+  .shot-1 {
+    left: 0;
+    top: 0;
+    width: 220px;
+    border-color: var(--line2);
+    transform: rotate(-4deg);
   }
-  .phone-right {
-    transform: rotate(8deg) translateX(-24px);
-  }
-  .phone-mid {
-    position: relative;
+  .shot-2 {
+    left: 70px;
+    top: 48px;
+    width: 240px;
     z-index: 1;
-    width: 150px;
-    border-radius: 18px;
-    border-color: var(--line3);
+    transform: rotate(2deg);
+    box-shadow: 0 20px 40px var(--shadow);
+  }
+  .shot-3 {
+    left: 130px;
+    top: 104px;
+    width: 220px;
+    z-index: 2;
+    transform: rotate(-1deg);
     box-shadow: 0 24px 48px var(--shadow-strong);
   }
+  .wp-card:hover .shot-1 {
+    transform: rotate(-6deg) translate(-6px, -4px);
+  }
+  .wp-card:hover .shot-2 {
+    transform: rotate(3deg) translateY(-4px);
+  }
+  .wp-card:hover .shot-3 {
+    transform: rotate(-2deg) translate(6px, 2px);
+  }
+
   @media (max-width: 640px) {
     .photo {
       flex-basis: 150px;
     }
-    .phone {
-      width: 96px;
-      border-radius: 13px;
+    .wp-stack {
+      transform: scale(0.74);
+      margin: -33px -47px;
     }
-    .phone-mid {
-      width: 112px;
-      border-radius: 15px;
-    }
-  }
-
-  .wp-card:hover .phone-left {
-    transform: rotate(-11deg) translateX(14px);
-  }
-  .wp-card:hover .phone-right {
-    transform: rotate(11deg) translateX(-14px);
-  }
-  .wp-card:hover .phone-mid {
-    transform: translateY(-6px);
   }
 </style>

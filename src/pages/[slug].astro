@@ -6,12 +6,12 @@ import Soon from '../components/Soon.astro';
 import { useTranslations } from '../i18n/ui';
 
 export function getStaticPaths() {
-  return [{ params: { slug: 'about' } }, { params: { slug: 'projects' } }, { params: { slug: 'wallpapers' } }];
+  return [{ params: { slug: 'projects' } }, { params: { slug: 'wallpapers' } }];
 }
 
-const { slug } = Astro.params as { slug: 'about' | 'projects' | 'wallpapers' };
+const { slug } = Astro.params as { slug: 'projects' | 'wallpapers' };
 const t = useTranslations('en');
-const titles = { about: t('nav.about'), projects: t('nav.projects'), wallpapers: t('wp.eyebrow') };
+const titles = { projects: t('nav.projects'), wallpapers: t('wp.eyebrow') };
 ---
 
 <Base lang="en" slug={slug} title={titles[slug]}>

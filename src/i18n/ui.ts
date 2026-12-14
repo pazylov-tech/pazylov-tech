@@ -39,8 +39,8 @@ export const ui = {
     'home.photo': 'Photo',
 
     'wp.eyebrow': 'Wallpaper packs',
-    'wp.title': 'Anime-styled wallpapers for your desktop and phone.',
-    'wp.text': 'Small packs, drawn and picked by me. $1.99 each.',
+    'wp.title': 'Anime-styled wallpapers for your laptop and desktop',
+    'wp.text': 'Anime scenes, reimagined and carefully crafted by me. $1.99 each.',
     'wp.cta': 'Browse packs',
     'wp.item': 'Wallpaper',
 

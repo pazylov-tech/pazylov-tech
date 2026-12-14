@@ -1,0 +1,349 @@
+---
+import Base from '../layouts/Base.astro';
+import { icons } from '../data/icons';
+import { asset } from '../i18n/ui';
+
+const links = [
+  { label: 'Follow on Instagram', href: 'https://www.instagram.com/pazylovv.t/', icon: icons.instagram },
+  { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/toichubek-pazylov', icon: icons.linkedin },
+  { label: 'Message on Telegram', href: 'https://t.me/pazylovt', icon: icons.telegram },
+  { label: 'Follow on GitHub', href: 'https://github.com/pazylov-tech', icon: icons.github },
+];
+const email = 'pazylovtoichubek7@gmail.com';
+
+const education = [
+  { year: '2022', title: 'Started at AUCA', note: 'American University of Central Asia' },
+  { year: '2026', title: 'Graduated', note: 'B.A. in Software Engineering' },
+];
+---
+
+<Base lang="en" slug="about" title="About">
+  <div class="about">
+    <aside class="side">
+      <img
+        class="portrait"
+        src={asset('images/portrait.jpg')}
+        alt="Toichubek Pazylov"
+        width="640"
+        height="853"
+        decoding="async"
+      />
+      <nav class="links" aria-label="Social links">
+        {
+          links.map((l) => (
+            <a href={l.href} target="_blank" rel="me noopener">
+              <span class="ico" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24">
+                  <path fill="currentColor" fill-rule="evenodd" d={l.icon} />
+                </svg>
+              </span>
+              <span class="label">{l.label}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+        <div class="divider" role="separator"></div>
+        <a href={`mailto:${email}`}>
+          <span class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <path fill="currentColor" fill-rule="evenodd" d={icons.email} />
+            </svg>
+          </span>
+          <span class="label">{email}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <h1>Hey, Toichubek here!<br />A Bit About Me</h1>
+
+      <div class="prose">
+        <p>
+          I was born in Osh and now live in Bishkek. I’ve always enjoyed creating things of my own; that’s
+          what drew me to coding, and that same instinct still drives what I do, both in software and in life.
+        </p>
+      </div>
+
+      <section class="edu" aria-label="Education">
+        <div class="eyebrow mono"><span aria-hidden="true"></span>Education</div>
+        <ol class="timeline">
+          {
+            education.map((e, i) => (
+              <li class={i === education.length - 1 ? 'last' : undefined}>
+                <span class="year mono">{e.year}</span>
+                <div class="entry">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="title">{e.title}</span>
+                  <span class="note">{e.note}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <div class="prose">
+        <p>
+          Beyond coding, I enjoy reading and hope to build my own personal library someday. I’m also into
+          sports, anime, films, music and gaming. And I’m always happy to travel and explore.
+        </p>
+        <p>
+          I enjoy both the technical and the creative process of development. And I enjoy doing it over a good
+          cup of coffee, so there’s a good chance you’ll find me at a coffee shop.
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+    align-items: flex-start;
+    padding-top: 56px;
+  }
+
+  /* Left column: portrait + links, sticks while the text scrolls */
+  .side {
+    flex: 0 1 320px;
+    max-width: 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 32px;
+  }
+  .portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 16px;
+    background: var(--tile);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+  }
+  .portrait:hover {
+    transform: rotate(-2deg) scale(1.02);
+    box-shadow: 0 24px 48px var(--shadow);
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 0;
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+  .ico {
+    display: inline-flex;
+    justify-content: center;
+    width: 24px;
+    flex: none;
+    color: var(--subtle);
+    transition: color 0.25s, transform 0.35s var(--ease-out);
+  }
+  .label {
+    transition: transform 0.35s var(--ease-out);
+  }
+  .arrow {
+    margin-left: auto;
+    color: var(--subtle);
+    opacity: 0;
+    transform: translate(-6px, 4px);
+    transition: opacity 0.25s, transform 0.35s var(--ease-out);
+  }
+  .links a:hover .ico,
+  .links a:focus-visible .ico {
+    color: var(--fg);
+    transform: scale(1.15) rotate(-8deg);
+  }
+  .links a:hover .label,
+  .links a:focus-visible .label {
+    transform: translateX(4px);
+  }
+  .links a:hover .arrow,
+  .links a:focus-visible .arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 14px 0;
+  }
+
+  /* Right column */
+  .content {
+    flex: 999 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  h1 {
+    margin: 0;
+    max-width: 620px;
+    font-size: clamp(36px, 4.4vw, 48px);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .prose p {
+    margin: 0;
+  }
+
+  /* Education timeline */
+  .edu {
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 24px 24px 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+  }
+  .eyebrow {
+    font-size: 13px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 84px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line2);
+  }
+  .timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 20px;
+    padding-bottom: 22px;
+  }
+  .timeline li.last {
+    padding-bottom: 0;
+  }
+  .year {
+    font-size: 13px;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+  .entry {
+    position: relative;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dot {
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--card);
+  }
+  .last .dot {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    box-shadow: none;
+  }
+  .title {
+    font-weight: 500;
+    color: var(--fg);
+  }
+  .note {
+    color: var(--subtle);
+    font-size: 14px;
+  }
+
+  /* Timeline hover: card wakes up, the hovered step's dot pulses and its text nudges right */
+  .edu {
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+  .edu:hover {
+    border-color: var(--line3);
+    background: var(--card-h);
+  }
+  .dot,
+  .title,
+  .note,
+  .year {
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s, background-color 0.3s, color 0.3s;
+  }
+  .timeline li:hover .dot {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 4px var(--card-h), 0 0 0 7px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .timeline li.last:hover .dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--card-h), 0 0 0 7px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .timeline li:hover .title {
+    color: var(--fg-strong);
+    transform: translateX(2px);
+  }
+  .timeline li:hover .note {
+    color: var(--muted);
+    transform: translateX(2px);
+  }
+  .timeline li:hover .year {
+    transform: translateX(-1px);
+  }
+  .edu:hover .dot {
+    box-shadow: 0 0 0 4px var(--card-h);
+  }
+  .edu:hover .last .dot {
+    box-shadow: none;
+  }
+
+  /* Phones: one column, portrait not sticky */
+  @media (max-width: 760px) {
+    .about {
+      padding-top: 24px;
+    }
+    .side {
+      position: static;
+      flex-basis: 100%;
+      max-width: 360px;
+    }
+  }
+</style>
