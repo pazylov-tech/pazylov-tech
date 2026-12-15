@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import { asset } from '../i18n/ui';
+import { icons } from '../data/icons';
+
+type Project = {
+  name: string;
+  icon: string;
+  tagline: string;
+  description: string;
+  link?: { href: string; label: string };
+  status?: string;
+};
+
+const projects: Project[] = [
+  {
+    name: 'ReadMeet',
+    icon: 'icons/readmeet.png',
+    tagline: 'A novel way to connect.',
+    description:
+      'A social app for book lovers. Build a profile from your favorite books, authors and current reads, and get matched with like-minded readers.',
+    link: { href: 'https://github.com/pazylov-tech/ReadMeet', label: 'View on GitHub' },
+  },
+  {
+    name: 'Solo',
+    icon: 'icons/solo.png',
+    tagline: 'Welcome to the System!',
+    description:
+      'The System from Solo Leveling, in real life. Daily quests, levels and ranks: a to-do, fitness and progress tracker in one.',
+    link: { href: 'https://github.com/pazylov-tech/Solo', label: 'View on GitHub' },
+  },
+  {
+    name: 'AUCA Connect',
+    icon: 'icons/auca-connect.png',
+    tagline: 'A unified iOS campus app.',
+    description:
+      'Every AUCA service in one place: shuttle, office hours, rooms, gyms, calendar and clubs. My senior thesis, in early development.',
+    status: 'In development',
+  },
+];
+---
+
+<Base lang="en" slug="projects" title="Projects">
+  <div class="intro">
+    <h1>Apps, side projects and software I’ve built.</h1>
+    <p>Mostly iOS for now. Some are live, some are still in progress. Each one taught me something new.</p>
+  </div>
+
+  <ul class="grid">
+    {
+      projects.map((p) => (
+        <li class="item">
+          <div class="badge" aria-hidden="true">
+            <img src={asset(p.icon)} alt="" width="44" height="44" loading="lazy" />
+          </div>
+          <div class="text">
+            <h2>{p.name}</h2>
+            <p class="tagline">{p.tagline}</p>
+            <p class="desc">{p.description}</p>
+          </div>
+          {p.link ? (
+            <a class="pill link" href={p.link.href} target="_blank" rel="noopener" aria-label={`${p.name}: ${p.link.label}`}>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d={icons.github} /></svg>
+              <span>{p.link.label}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span class="pill status">
+              <span class="dot" aria-hidden="true"></span>
+              {p.status}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 720px;
+    padding-top: 56px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 4.4vw, 52px);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .intro p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .grid {
+    list-style: none;
+    margin: -40px 0 0;
+    padding: 16px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 56px 48px;
+  }
+
+  /* Each project: the card background appears on hover, icon lifts and tilts */
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 24px;
+    margin: -24px;
+    border-radius: 22px;
+    transition: background-color 0.3s;
+  }
+  .item:hover {
+    background: var(--card-h);
+  }
+  .badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--tile);
+    border: 1px solid var(--line2);
+    box-shadow: 0 6px 18px var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+  }
+  .badge img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .item:hover .badge {
+    transform: translateY(-4px) rotate(-6deg) scale(1.06);
+    box-shadow: 0 14px 28px var(--shadow-strong);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: color 0.3s;
+  }
+  .item:hover h2 {
+    color: var(--fg-strong);
+  }
+  .tagline {
+    margin: 0;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* The whole card is clickable; the pill shows where it leads */
+  .item {
+    position: relative;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 7px 14px;
+    border: 1px solid var(--line2);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+  }
+  .link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .link .arrow {
+    display: inline-block;
+    opacity: 0.6;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s;
+  }
+  .item:hover .link {
+    color: var(--fg-strong);
+    background: var(--tile);
+    border-color: var(--line2);
+  }
+  .item:hover .link .arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+
+  .status {
+    color: var(--subtle);
+  }
+  .status .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f5c26b;
+    box-shadow: 0 0 0 3px rgba(245, 194, 107, 0.15);
+  }
+</style>
