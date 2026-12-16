@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import { asset, pagePath } from '../i18n/ui';
+
+type Pack = {
+  name: string;
+  count: number;
+  /** Preview image in /public, 16:10. Leave out to show a placeholder. */
+  preview?: string;
+  /** Checkout link. Leave out until payments are set up. */
+  buyUrl?: string;
+};
+
+const price = '$1.99';
+
+// Placeholder packs: swap in real names, counts, previews and checkout links.
+const packs: Pack[] = [
+  { name: 'Pack name 1', count: 5 },
+  { name: 'Pack name 2', count: 5 },
+  { name: 'Pack name 3', count: 5 },
+];
+---
+
+<Base lang="en" slug="wallpapers" title="Wallpaper packs">
+  <div class="intro">
+    <a class="back" href={pagePath('en')}>
+      <span aria-hidden="true">←</span> Home
+    </a>
+    <h1>Anime-styled wallpaper packs</h1>
+    <p>
+      Carefully crafted widescreen wallpapers, enhanced with AI and brought to life through custom compositions,
+      colors, and atmospheres. <strong>Instant download.</strong>
+    </p>
+  </div>
+
+  <ul class="packs">
+    {
+      packs.map((pack, i) => (
+        <li class="pack">
+          <div class="preview">
+            {pack.preview ? (
+              <img src={asset(pack.preview)} alt={`${pack.name} preview`} width="1600" height="1000" loading="lazy" />
+            ) : (
+              <span>Preview {i + 1}</span>
+            )}
+          </div>
+          <div class="meta">
+            <div class="text">
+              <h2>{pack.name}</h2>
+              <span>{pack.count} wallpapers · 4K desktop</span>
+            </div>
+            {pack.buyUrl ? (
+              <a class="buy" href={pack.buyUrl} target="_blank" rel="noopener" aria-label={`Buy ${pack.name} for ${price}`}>
+                {price}
+              </a>
+            ) : (
+              <span class="buy" title="Coming soon">
+                {price}
+              </span>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 56px;
+  }
+  .back {
+    align-self: flex-start;
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .back span {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .back:hover {
+    color: var(--fg);
+  }
+  .back:hover span {
+    transform: translateX(-3px);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 4.4vw, 48px);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .intro p {
+    margin: 0;
+    max-width: 660px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  .intro strong {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  /* 3 per row; a short last row stays centered */
+  .packs {
+    list-style: none;
+    margin: -56px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px 24px;
+  }
+  .pack {
+    flex: 0 1 calc((100% - 48px) / 3);
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Hover: preview lifts with a deeper shadow, title brightens, price grows a little */
+  .preview {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out),
+      border-color 0.3s;
+  }
+  .preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pack:hover .preview {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px -14px var(--shadow-strong);
+    border-color: var(--line3);
+  }
+  :global(.t-light) .pack:hover .preview {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 22px 40px -16px rgba(0, 0, 0, 0.22);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .pack:hover h2 {
+    color: var(--fg-strong);
+  }
+  .text span {
+    color: var(--subtle);
+    font-size: 13px;
+  }
+
+  .buy {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+      transform 0.3s var(--ease-out),
+      opacity 0.2s;
+  }
+  .pack:hover .buy {
+    transform: scale(1.05);
+  }
+  a.buy:hover {
+    color: var(--bg);
+    opacity: 0.85;
+  }
+  span.buy {
+    cursor: default;
+  }
+
+  @media (max-width: 640px) {
+    .pack {
+      flex-basis: 100%;
+      min-width: 0;
+    }
+  }
+</style>

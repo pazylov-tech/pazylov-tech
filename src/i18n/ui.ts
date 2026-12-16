@@ -43,9 +43,6 @@ export const ui = {
     'wp.text': 'Anime scenes, reimagined and carefully crafted by me. $1.99 each.',
     'wp.cta': 'Browse packs',
     'wp.item': 'Wallpaper',
-
-    'soon.text': 'This page is on its way.',
-    'soon.back': 'Back home',
   },
 } as const;
 
