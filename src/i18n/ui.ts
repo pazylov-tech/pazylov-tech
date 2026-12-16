@@ -30,7 +30,7 @@ export const ui = {
     'nav.label': 'Main',
     'theme.toggle': 'Toggle dark and light mode',
 
-    'home.statement': 'Welcome to my professional journey',
+    'home.statement': 'Building apps I would\nwant to use myself',
     'home.intro.before': 'I’m Toichubek Pazylov, a software engineer in Bishkek. I’m currently working on',
     'home.intro.middle': ', a social app for book lovers. Check out my other projects on my',
     'home.intro.after': ' profile.',

@@ -31,6 +31,13 @@ const socials = [
   },
 ];
 
+// Wallpaper teaser: a spotlight that cycles through these; hovering a thumbnail pins it.
+const wallpapers = [
+  { name: 'The Strongest', src: 'images/wallpapers/strongest.jpg' },
+  { name: 'Shadow Monarch', src: 'images/wallpapers/sung-igris.jpg' },
+  { name: 'Cursed Bloom', src: 'images/wallpapers/yuta.jpg' },
+];
+
 // Photo strip: each slot has its own tilt; slots without src stay placeholders.
 const photos: { tilt: number; src?: string }[] = [
   { tilt: -3, src: 'images/home/photo-1.jpg' },
@@ -105,11 +112,30 @@ const photos: { tilt: number; src?: string }[] = [
     <p>{t('wp.text')}</p>
     <span class="wp-cta">{t('wp.cta')} <span aria-hidden="true">→</span></span>
   </div>
-  <div class="wp-previews" aria-hidden="true">
-    <div class="wp-stack">
-      <div class="shot shot-1">{t('wp.item')} 1</div>
-      <div class="shot shot-2">{t('wp.item')} 2</div>
-      <div class="shot shot-3">{t('wp.item')} 3</div>
+  <div class="wp-spot" aria-hidden="true">
+    <div class="wp-main">
+      {
+        wallpapers.map((w, i) => (
+          <img class={`wp-slide s${i + 1}`} src={asset(w.src)} alt="" width="1280" height="800" loading="lazy" />
+        ))
+      }
+      <div class="wp-caption">
+        <span class="wp-names">
+          {wallpapers.map((w, i) => <span class={`wp-name s${i + 1}`}>{w.name}</span>)}
+        </span>
+        <span class="wp-chip mono">4K · 16:10</span>
+      </div>
+    </div>
+    <div class="wp-thumbs">
+      {
+        wallpapers.map((w, i) => (
+          <div class={`wp-thumb s${i + 1}`}>
+            <div class="wp-tile">
+              <img src={asset(w.src)} alt="" width="1280" height="800" loading="lazy" />
+            </div>
+          </div>
+        ))
+      }
     </div>
   </div>
 </a>
@@ -124,6 +150,7 @@ const photos: { tilt: number; src?: string }[] = [
 
   .statement {
     margin: 0;
+    white-space: pre-line; /* the line break lives in the text */
     max-width: 760px;
     font-size: clamp(40px, 5.6vw, 72px);
     line-height: 1.05;
@@ -296,6 +323,7 @@ const photos: { tilt: number; src?: string }[] = [
   .wp-text p {
     margin: 0;
     color: var(--muted);
+    text-wrap: balance;
   }
   .wp-cta {
     display: inline-flex;
@@ -322,73 +350,185 @@ const photos: { tilt: number; src?: string }[] = [
     transform: translateX(3px);
   }
 
-  /* Landscape (16:10) wallpaper previews, stacked like screens */
-  .wp-previews {
-    flex: 1 1 300px;
+  /* Wallpaper spotlight: big 16:10 preview that crossfades through the packs */
+  .wp-spot {
+    flex: 1 1 420px;
+    min-width: 0;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 12px 0;
+    flex-direction: column;
+    gap: 12px;
   }
-  .wp-stack {
+  .wp-main {
     position: relative;
-    width: 360px;
-    height: 250px;
-    flex: none;
-  }
-  .shot {
-    position: absolute;
     aspect-ratio: 16 / 10;
-    border-radius: 12px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line2);
     background: var(--tile);
-    border: 1px solid var(--line3);
-    color: var(--subtle);
-    font-size: 11px;
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.75);
+  }
+  :global(.t-light) .wp-main {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 30px 50px -24px rgba(0, 0, 0, 0.3);
+  }
+  .wp-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: wp-slide 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+  }
+  .wp-caption {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    transition: transform 0.5s var(--ease-out);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
   }
-  .shot-1 {
-    left: 0;
-    top: 0;
-    width: 220px;
-    border-color: var(--line2);
-    transform: rotate(-4deg);
+  .wp-names {
+    display: inline-grid;
   }
-  .shot-2 {
-    left: 70px;
-    top: 48px;
-    width: 240px;
-    z-index: 1;
-    transform: rotate(2deg);
-    box-shadow: 0 20px 40px var(--shadow);
+  .wp-name {
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: wp-fade 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite both;
   }
-  .shot-3 {
-    left: 130px;
-    top: 104px;
-    width: 220px;
-    z-index: 2;
-    transform: rotate(-1deg);
-    box-shadow: 0 24px 48px var(--shadow-strong);
+  .wp-chip {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    text-shadow: none;
   }
-  .wp-card:hover .shot-1 {
-    transform: rotate(-6deg) translate(-6px, -4px);
+  /* No gap between hover zones: the spacing is padding inside each thumb,
+     so moving between thumbnails never un-hovers and restarts the cycle */
+  .wp-thumbs {
+    display: flex;
+    margin: 0 -5px;
   }
-  .wp-card:hover .shot-2 {
-    transform: rotate(3deg) translateY(-4px);
+  .wp-thumb {
+    flex: 1;
+    padding: 0 5px;
   }
-  .wp-card:hover .shot-3 {
-    transform: rotate(-2deg) translate(6px, 2px);
+  .wp-tile {
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line2);
+    opacity: 0.55;
+    transition: transform 0.3s var(--ease-out);
+    animation: wp-thumb 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+  }
+  .wp-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* the three slides share one cycle, a third apart */
+  .s2,
+  .s2 .wp-tile {
+    animation-delay: -5s;
+  }
+  .s3,
+  .s3 .wp-tile {
+    animation-delay: -2.5s;
+  }
+  @keyframes wp-slide {
+    0% {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    12% {
+      opacity: 1;
+    }
+    33.33% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    45.33% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+  }
+  @keyframes wp-fade {
+    0% {
+      opacity: 0;
+    }
+    12%,
+    33.33% {
+      opacity: 1;
+    }
+    45.33%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes wp-thumb {
+    0% {
+      opacity: 0.55;
+      border-color: var(--line2);
+    }
+    12%,
+    33.33% {
+      opacity: 1;
+      border-color: var(--line3);
+    }
+    45.33%,
+    100% {
+      opacity: 0.55;
+      border-color: var(--line2);
+    }
+  }
+  /* hovering a thumbnail stops the cycle and shows that wallpaper */
+  .wp-spot:has(.wp-thumb:hover) :is(.wp-slide, .wp-name, .wp-tile) {
+    animation: none;
+  }
+  .wp-spot:has(.wp-thumb:hover) :is(.wp-slide, .wp-name) {
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .wp-spot:has(.wp-thumb:hover) .wp-tile {
+    opacity: 0.6;
+  }
+  .wp-spot:has(.wp-thumb.s1:hover) :is(.wp-slide.s1, .wp-name.s1),
+  .wp-spot:has(.wp-thumb.s2:hover) :is(.wp-slide.s2, .wp-name.s2),
+  .wp-spot:has(.wp-thumb.s3:hover) :is(.wp-slide.s3, .wp-name.s3) {
+    opacity: 1;
+  }
+  .wp-spot .wp-thumb:hover .wp-tile {
+    transform: translateY(-3px);
+    opacity: 1;
+    border-color: var(--line3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wp-slide,
+    .wp-name,
+    .wp-tile {
+      animation: none;
+    }
+    .wp-slide.s1,
+    .wp-name.s1 {
+      opacity: 1;
+    }
   }
 
   @media (max-width: 640px) {
     .photo {
       flex-basis: 150px;
-    }
-    .wp-stack {
-      transform: scale(0.74);
-      margin: -33px -47px;
     }
   }
 </style>
