@@ -1,24 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { asset, pagePath } from '../i18n/ui';
+import { packs, price } from '../data/packs';
 
-type Pack = {
-  name: string;
-  count: number;
-  /** Preview image in /public, 16:10. Leave out to show a placeholder. */
-  preview?: string;
-  /** Checkout link. Leave out until payments are set up. */
-  buyUrl?: string;
-};
-
-const price = '$1.99';
-
-// Placeholder packs: swap in real names, counts, previews and checkout links.
-const packs: Pack[] = [
-  { name: 'Pack name 1', count: 5 },
-  { name: 'Pack name 2', count: 5 },
-  { name: 'Pack name 3', count: 5 },
-];
+const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
 ---
 
 <Base lang="en" slug="wallpapers" title="Wallpaper packs">
@@ -37,20 +22,42 @@ const packs: Pack[] = [
     {
       packs.map((pack, i) => (
         <li class="pack">
-          <div class="preview">
-            {pack.preview ? (
-              <img src={asset(pack.preview)} alt={`${pack.name} preview`} width="1600" height="1000" loading="lazy" />
+          {(() => {
+            const inner =
+              pack.previews.length >= 2 ? (
+                <>
+                  {/* Slides left through the previews and loops; the first image repeats at the end */}
+                  <div class="slides" style={`--n: ${pack.previews.length}`}>
+                    {[...pack.previews, pack.previews[0]].map((src) => (
+                      <img src={asset(src)} alt="" width="1280" height="800" loading="lazy" />
+                    ))}
+                  </div>
+                  <span class="dots" aria-hidden="true">
+                    {pack.previews.map((_, d) => (
+                      <span style={`animation-delay: ${-2.6 * d}s`} />
+                    ))}
+                  </span>
+                </>
+              ) : pack.previews.length === 1 ? (
+                <img src={asset(pack.previews[0])} alt="" width="1280" height="800" loading="lazy" />
+              ) : (
+                <span>Preview {i + 1}</span>
+              );
+            return pack.slug ? (
+              <a class="preview" href={packUrl(pack.slug)} aria-label={`${pack.name} wallpaper pack`}>
+                {inner}
+              </a>
             ) : (
-              <span>Preview {i + 1}</span>
-            )}
-          </div>
+              <div class="preview">{inner}</div>
+            );
+          })()}
           <div class="meta">
             <div class="text">
               <h2>{pack.name}</h2>
               <span>{pack.count} wallpapers · 4K desktop</span>
             </div>
-            {pack.buyUrl ? (
-              <a class="buy" href={pack.buyUrl} target="_blank" rel="noopener" aria-label={`Buy ${pack.name} for ${price}`}>
+            {pack.slug ? (
+              <a class="buy" href={packUrl(pack.slug)} aria-label={`${pack.name}, ${price}`}>
                 {price}
               </a>
             ) : (
@@ -141,10 +148,79 @@ const packs: Pack[] = [
       box-shadow 0.45s var(--ease-out),
       border-color 0.3s;
   }
-  .preview img {
+  .preview {
+    position: relative;
+    display: flex;
+  }
+  .preview > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Auto-sliding previews (2 for now): each holds 2s, slides in 0.6s, loops */
+  .slides {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 300%;
+    animation: pk-slide 5.2s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+  }
+  .slides img {
+    flex: none;
+    width: 33.3333%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @keyframes pk-slide {
+    0%,
+    38.46% {
+      transform: translateX(0);
+    }
+    50%,
+    88.46% {
+      transform: translateX(-33.3333%);
+    }
+    100% {
+      transform: translateX(-66.6667%);
+    }
+  }
+  .dots {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+  }
+  .dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    animation: pk-dot 5.2s ease infinite both;
+  }
+  @keyframes pk-dot {
+    0%,
+    44% {
+      opacity: 1;
+    }
+    50%,
+    94% {
+      opacity: 0.35;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slides,
+    .dots span {
+      animation: none;
+    }
   }
   .pack:hover .preview {
     transform: translateY(-6px);
@@ -200,7 +276,8 @@ const packs: Pack[] = [
   .pack:hover .buy {
     transform: scale(1.05);
   }
-  a.buy:hover {
+  a.buy:hover,
+  a.buy:focus-visible {
     color: var(--bg);
     opacity: 0.85;
   }

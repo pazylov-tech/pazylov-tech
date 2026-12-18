@@ -1,0 +1,350 @@
+---
+// One page per wallpaper pack: thumbnails + big viewer on the left, sticky info on the right.
+import Base from '../../layouts/Base.astro';
+import { asset, pagePath } from '../../i18n/ui';
+import { packs, price, type Pack } from '../../data/packs';
+
+export function getStaticPaths() {
+  return packs.filter((p) => p.slug).map((pack) => ({ params: { slug: pack.slug }, props: { pack } }));
+}
+
+const { pack } = Astro.props as { pack: Pack };
+const total = String(pack.wallpapers.length).padStart(2, '0');
+const num = (i: number) => String(i + 1).padStart(2, '0');
+
+const details = [
+  ['Includes', `${pack.count} desktop wallpapers`],
+  ['Resolution', '4K · 16:10'],
+  ['Format', 'ZIP, instant download'],
+  ['License', 'Personal use only'],
+];
+---
+
+<Base lang="en" slug="wallpapers" title={`${pack.name} wallpapers`} description={pack.description}>
+  <div class="pack-page">
+    {/* Hidden radios hold which wallpaper is shown; the thumbnails are their labels (no JS needed) */}
+    {pack.wallpapers.map((_, i) => <input class="pick" type="radio" name="wallpaper" id={`w${i + 1}`} checked={i === 0} />)}
+
+    <a class="back" href={pagePath('en', 'wallpapers')}>
+      <span aria-hidden="true">←</span> All packs
+    </a>
+
+    <div class="layout">
+      <div class="gallery">
+        <div class="thumbs">
+          {
+            pack.wallpapers.map((w, i) => (
+              <label for={`w${i + 1}`} class={`thumb t${i + 1}${w.src ? '' : ' empty'}`} title={w.name}>
+                {w.src && <img src={asset(w.src)} alt="" width="1280" height="800" loading="lazy" />}
+              </label>
+            ))
+          }
+        </div>
+
+        <div class="viewer-col">
+          <div class="viewer">
+            {
+              pack.wallpapers.map((w, i) => (
+                <div class={`slide s${i + 1}`}>
+                  {w.src ? (
+                    <img src={asset(w.src)} alt={w.name} width="1280" height="800" />
+                  ) : (
+                    <span>Coming soon</span>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+          {
+            pack.wallpapers.map((w, i) => (
+              <div class={`caption c${i + 1}`}>
+                <span class={w.src ? 'name' : 'name soon'}>{w.name}</span>
+                <span class="count mono">
+                  {num(i)} / {total}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="info">
+        <h1>{pack.name}</h1>
+        <p class="price">{price}</p>
+        {
+          pack.buyUrl ? (
+            <a class="buy" href={pack.buyUrl} target="_blank" rel="noopener">
+              Buy now
+            </a>
+          ) : (
+            <span class="buy" title="Coming soon">
+              Buy now
+            </span>
+          )
+        }
+        {pack.description && <p class="desc">{pack.description}</p>}
+        <dl class="details">
+          {
+            details.map(([label, value]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pack-page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 56px;
+  }
+  .pick {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .back {
+    align-self: flex-start;
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .back span {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .back:hover {
+    color: var(--fg);
+  }
+  .back:hover span {
+    transform: translateX(-3px);
+  }
+
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px 56px;
+  }
+
+  /* Left: thumbnail column + big viewer */
+  .gallery {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .thumb {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--line2);
+    background: var(--tile);
+    opacity: 0.5;
+    transition:
+      opacity 0.25s,
+      border-color 0.25s;
+  }
+  .thumb:hover {
+    opacity: 0.85;
+  }
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .empty,
+  .viewer {
+    background: repeating-linear-gradient(135deg, var(--tile) 0 10px, var(--card-h) 10px 20px);
+  }
+
+  .viewer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .viewer {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+  }
+  :global(.t-light) .viewer {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 24px 44px -20px rgba(0, 0, 0, 0.25);
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--subtle);
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .caption {
+    display: none;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .name {
+    font-weight: 500;
+  }
+  .name.soon {
+    font-weight: 400;
+    color: var(--subtle);
+  }
+  .count {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  /* The checked radio decides the shown slide, caption and active thumbnail */
+  .pack-page:has(#w1:checked) :is(.s1),
+  .pack-page:has(#w2:checked) :is(.s2),
+  .pack-page:has(#w3:checked) :is(.s3),
+  .pack-page:has(#w4:checked) :is(.s4),
+  .pack-page:has(#w5:checked) :is(.s5) {
+    opacity: 1;
+  }
+  .pack-page:has(#w1:checked) .c1,
+  .pack-page:has(#w2:checked) .c2,
+  .pack-page:has(#w3:checked) .c3,
+  .pack-page:has(#w4:checked) .c4,
+  .pack-page:has(#w5:checked) .c5 {
+    display: flex;
+  }
+  .pack-page:has(#w1:checked) .t1,
+  .pack-page:has(#w2:checked) .t2,
+  .pack-page:has(#w3:checked) .t3,
+  .pack-page:has(#w4:checked) .t4,
+  .pack-page:has(#w5:checked) .t5 {
+    opacity: 1;
+    border-color: var(--fg);
+  }
+  .pack-page:has(.pick:focus-visible) .thumb {
+    outline-offset: 2px;
+  }
+  .pack-page:has(#w1:focus-visible) .t1,
+  .pack-page:has(#w2:focus-visible) .t2,
+  .pack-page:has(#w3:focus-visible) .t3,
+  .pack-page:has(#w4:focus-visible) .t4,
+  .pack-page:has(#w5:focus-visible) .t5 {
+    outline: 2px solid var(--accent);
+  }
+
+  /* Right: sticky info */
+  .info {
+    flex: 1 1 340px;
+    max-width: 400px;
+    position: sticky;
+    top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .price {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 15px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  a.buy:hover {
+    color: var(--bg);
+    opacity: 0.85;
+  }
+  span.buy {
+    cursor: default;
+  }
+  .desc {
+    margin: 0;
+    color: var(--muted);
+  }
+  .details {
+    margin: 0;
+    font-size: 14px;
+    border-top: 1px solid var(--line2);
+  }
+  .details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line2);
+  }
+  .details dt {
+    color: var(--muted);
+  }
+  .details dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    h1 {
+      font-size: 36px;
+    }
+    .gallery {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* thumbnails go under the viewer as a row */
+    .thumbs {
+      order: 2;
+      flex-direction: row;
+    }
+    .thumb {
+      flex: 1;
+    }
+    .info {
+      position: static;
+      max-width: none;
+    }
+  }
+</style>
