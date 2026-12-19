@@ -11,6 +11,8 @@ const links = [
 ];
 const email = 'pazylovtoichubek7@gmail.com';
 
+const cvUrl = asset('cv/Toichubek_Pazylov_CV.pdf');
+
 const education = [
   { year: '2022', title: 'Enrolled', note: 'American University of Central Asia' },
   { year: '2026', title: 'Graduated', note: 'B.A. in Software Engineering' },
@@ -93,6 +95,28 @@ const education = [
           cup of coffee, so there’s a good chance you’ll find me at a coffee shop.
         </p>
       </div>
+
+      <section class="cv" aria-label="Curriculum Vitae">
+        <div class="cv-info">
+          <span class="cv-thumb">
+            <img src={asset('images/cv-thumb.jpg')} alt="" width="156" height="203" decoding="async" />
+            <span class="cv-badge mono">PDF</span>
+          </span>
+          <div class="cv-text">
+            <span class="title">Curriculum Vitae</span>
+            <span class="note">More about my experience and background</span>
+          </div>
+        </div>
+        <div class="cv-actions">
+          <a class="cv-btn cv-dl" href={cvUrl} download="Toichubek_Pazylov_CV.pdf">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+            Download
+          </a>
+          <a class="cv-btn cv-view" href={cvUrl} target="_blank" rel="noopener">
+            View <span class="cv-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
     </div>
   </div>
 </Base>
@@ -333,6 +357,115 @@ const education = [
   }
   .edu:hover .last .dot {
     box-shadow: none;
+  }
+
+  /* CV card: same look as the Education card */
+  .cv {
+    max-width: 620px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 20px;
+    padding: 18px 18px 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+  .cv:hover {
+    border-color: var(--line3);
+    background: var(--card-h);
+  }
+  .cv-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .cv-thumb {
+    flex: none;
+    position: relative;
+    width: 52px;
+    height: 66px;
+    margin: -4px 0;
+  }
+  .cv-thumb img {
+    display: block;
+    width: 52px;
+    height: 66px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 5px;
+    transform: rotate(-4deg);
+    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.7);
+    outline: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .cv:hover .cv-thumb img {
+    transform: rotate(-7deg) scale(1.05);
+  }
+  :global(.t-light) .cv-thumb img {
+    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.3);
+    outline-color: rgba(0, 0, 0, 0.1);
+  }
+  .cv-badge {
+    position: absolute;
+    right: -6px;
+    bottom: -4px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .cv-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.25s var(--ease-out), border-color 0.25s, background-color 0.25s;
+  }
+  .cv-dl {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .cv-dl:hover {
+    transform: translateY(-1px);
+  }
+  .cv-view {
+    gap: 6px;
+    border: 1px solid var(--line2);
+    color: var(--fg);
+  }
+  .cv-view:hover {
+    border-color: var(--line3);
+    background: var(--card-h);
+  }
+  .cv-arrow {
+    color: var(--subtle);
+    transition: transform 0.3s var(--ease-out), color 0.25s;
+  }
+  .cv-view:hover .cv-arrow {
+    color: var(--fg);
+    transform: translate(2px, -2px);
   }
 
   /* Phones: one column, portrait not sticky */
