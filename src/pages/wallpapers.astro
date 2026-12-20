@@ -23,23 +23,25 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
       packs.map((pack, i) => (
         <li class="pack">
           {(() => {
+            // Every finished wallpaper (one with an image) shows on the card; 2+ slide automatically.
+            const previews = pack.wallpapers.flatMap((w) => (w.src ? [w.src] : []));
             const inner =
-              pack.previews.length >= 2 ? (
+              previews.length >= 2 ? (
                 <>
-                  {/* Slides left through the previews and loops; the first image repeats at the end */}
-                  <div class="slides" style={`--n: ${pack.previews.length}`}>
-                    {[...pack.previews, pack.previews[0]].map((src) => (
+                  {/* Slides left one by one and loops; the first image repeats at the end */}
+                  <div class="slides" data-slides={previews.length}>
+                    {[...previews, previews[0]].map((src) => (
                       <img src={asset(src)} alt="" width="1280" height="800" loading="lazy" />
                     ))}
                   </div>
                   <span class="dots" aria-hidden="true">
-                    {pack.previews.map((_, d) => (
-                      <span style={`animation-delay: ${-2.6 * d}s`} />
+                    {previews.map((_, d) => (
+                      <span class={d === 0 ? 'on' : undefined} />
                     ))}
                   </span>
                 </>
-              ) : pack.previews.length === 1 ? (
-                <img src={asset(pack.previews[0])} alt="" width="1280" height="800" loading="lazy" />
+              ) : previews.length === 1 ? (
+                <img src={asset(previews[0])} alt="" width="1280" height="800" loading="lazy" />
               ) : (
                 <span>Preview {i + 1}</span>
               );
@@ -71,6 +73,46 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
     }
   </ul>
 </Base>
+
+<script>
+  // Pack card previews: each holds ~2s, slides in 0.6s, loops. Works for any number of wallpapers.
+  const STEP = 2600;
+  const SLIDE = 600;
+  let timer: number | undefined;
+
+  function startSlides() {
+    window.clearInterval(timer);
+    const tracks = [...document.querySelectorAll<HTMLElement>('[data-slides]')];
+    if (!tracks.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const index = tracks.map(() => 0);
+
+    timer = window.setInterval(() => {
+      tracks.forEach((track, t) => {
+        if (!track.isConnected) return;
+        const n = Number(track.dataset.slides);
+        const i = index[t] + 1;
+        index[t] = i;
+        track.style.transition = '';
+        track.style.transform = `translateX(${-i * 100}%)`;
+        track.parentElement
+          ?.querySelectorAll('.dots span')
+          .forEach((dot, d) => dot.classList.toggle('on', d === i % n));
+        if (i === n) {
+          // Reached the repeated first image: jump back to the real one without animating.
+          window.setTimeout(() => {
+            track.style.transition = 'none';
+            track.style.transform = 'translateX(0)';
+            void track.offsetWidth;
+            track.style.transition = '';
+            index[t] = 0;
+          }, SLIDE + 20);
+        }
+      });
+    }, STEP);
+  }
+
+  document.addEventListener('astro:page-load', startSlides);
+</script>
 
 <style>
   .intro {
@@ -158,32 +200,18 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
     object-fit: cover;
   }
 
-  /* Auto-sliding previews (2 for now): each holds 2s, slides in 0.6s, loops */
+  /* Auto-sliding previews: moved by the script below, one wallpaper per step */
   .slides {
     position: absolute;
     inset: 0;
     display: flex;
-    width: 300%;
-    animation: pk-slide 5.2s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
   }
   .slides img {
-    flex: none;
-    width: 33.3333%;
+    flex: 0 0 100%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  @keyframes pk-slide {
-    0%,
-    38.46% {
-      transform: translateX(0);
-    }
-    50%,
-    88.46% {
-      transform: translateX(-33.3333%);
-    }
-    100% {
-      transform: translateX(-66.6667%);
-    }
   }
   .dots {
     position: absolute;
@@ -201,26 +229,11 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
     height: 6px;
     border-radius: 50%;
     background: #fff;
-    animation: pk-dot 5.2s ease infinite both;
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
   }
-  @keyframes pk-dot {
-    0%,
-    44% {
-      opacity: 1;
-    }
-    50%,
-    94% {
-      opacity: 0.35;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .slides,
-    .dots span {
-      animation: none;
-    }
+  .dots span.on {
+    opacity: 1;
   }
   .pack:hover .preview {
     transform: translateY(-6px);
