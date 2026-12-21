@@ -19,6 +19,8 @@ export type Pack = {
   wallpapers: Wallpaper[];
   /** Checkout link. Leave out until payments are set up. */
   buyUrl?: string;
+  /** Teaser card for a pack that is still being made: no previews, count or price. */
+  soon?: boolean;
 };
 
 export const price = '$1.99';
@@ -30,8 +32,8 @@ export const packs: Pack[] = [
     count: 5,
     description: 'Five scenes from Jujutsu Kaisen, reimagined as widescreen wallpapers for your laptop and desktop.',
     wallpapers: [
-      { name: 'The Strongest', src: 'images/wallpapers/strongest.jpg' },
-      { name: 'Cursed Bloom', src: 'images/wallpapers/yuta.jpg' },
+      { name: 'The Strongest', src: 'images/wallpapers/the-strongest.jpg' },
+      { name: 'Cursed Bloom', src: 'images/wallpapers/cursed-bloom.jpg' },
       { name: 'Honored One', src: 'images/wallpapers/honored-one.jpg' },
       { name: 'Wallpaper 4' },
       { name: 'Wallpaper 5' },
@@ -43,13 +45,13 @@ export const packs: Pack[] = [
     count: 5,
     description: 'Five scenes from Solo Leveling, reimagined as widescreen wallpapers for your laptop and desktop.',
     wallpapers: [
-      { name: 'Loyal Commander', src: 'images/wallpapers/sung-igris.jpg' },
+      { name: 'Loyal Commander', src: 'images/wallpapers/loyal-commander.jpg' },
       { name: 'Last One Standing', src: 'images/wallpapers/last-one-standing.jpg' },
       { name: 'Wallpaper 3' },
       { name: 'Wallpaper 4' },
       { name: 'Wallpaper 5' },
     ],
   },
-  // Placeholder: swap in a real name and wallpapers.
-  { name: 'Pack name 3', count: 5, wallpapers: [] },
+  // Teaser for the next pack: give it a name, slug and wallpapers and drop `soon` when it is ready.
+  { name: 'Next pack', count: 5, wallpapers: [], soon: true },
 ];

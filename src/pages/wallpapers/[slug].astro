@@ -98,6 +98,17 @@ const details = [
   </div>
 </Base>
 
+<script>
+  // Hovering a thumbnail shows that wallpaper (mouse only; clicking/tapping still works without JS).
+  // Delegated on document so it keeps working across ClientRouter page swaps.
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const thumb = (e.target as Element).closest?.('label.thumb') as HTMLLabelElement | null;
+    const input = thumb && (document.getElementById(thumb.htmlFor) as HTMLInputElement | null);
+    if (input && !input.checked) input.checked = true;
+  });
+</script>
+
 <style>
   .pack-page {
     display: flex;

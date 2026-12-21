@@ -21,7 +21,30 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
   <ul class="packs">
     {
       packs.map((pack, i) => (
-        <li class="pack">
+        <li class={pack.soon ? 'pack soon' : 'pack'}>
+          {pack.soon ? (
+            <>
+              <div class="preview">
+                <span class="soon-inner">
+                  <span class="soon-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z" />
+                    </svg>
+                  </span>
+                  <span class="soon-title">New pack in the works</span>
+                  <span class="soon-sub">More anime, more scenes</span>
+                </span>
+              </div>
+              <div class="meta">
+                <div class="text">
+                  <h2>{pack.name}</h2>
+                  <span>[N] wallpapers · 4K desktop</span>
+                </div>
+                <span class="buy">Soon</span>
+              </div>
+            </>
+          ) : (
+          <>
           {(() => {
             // Every finished wallpaper (one with an image) shows on the card; 2+ slide automatically.
             const previews = pack.wallpapers.flatMap((w) => (w.src ? [w.src] : []));
@@ -68,6 +91,8 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
               </span>
             )}
           </div>
+          </>
+          )}
         </li>
       ))
     }
@@ -296,6 +321,62 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
   }
   span.buy {
     cursor: default;
+  }
+
+  /* "Coming soon" teaser card: dashed tile with a slow shimmer, outlined pill instead of a price */
+  .soon .preview {
+    border-style: dashed;
+    border-color: var(--line3);
+    background:
+      linear-gradient(110deg, transparent 30%, rgba(139, 156, 255, 0.08) 50%, transparent 70%) 0 0 / 250% 100%,
+      var(--tile);
+    animation: pk-shimmer 3.2s ease-in-out infinite;
+  }
+  @keyframes pk-shimmer {
+    from {
+      background-position: 120% 0, 0 0;
+    }
+    to {
+      background-position: -120% 0, 0 0;
+    }
+  }
+  .soon-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .soon-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line3);
+    color: var(--accent, #8b9cff);
+  }
+  .soon-title {
+    color: var(--fg);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .soon-sub {
+    color: var(--subtle);
+    font-size: 12px;
+  }
+  .pack.soon:hover .preview {
+    transform: none;
+    box-shadow: none;
+  }
+  .pack.soon:hover .buy {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .soon .preview {
+      animation: none;
+    }
   }
 
   @media (max-width: 640px) {
