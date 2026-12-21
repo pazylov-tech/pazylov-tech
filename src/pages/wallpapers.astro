@@ -366,12 +366,9 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
     color: var(--subtle);
     font-size: 12px;
   }
+  /* Same hover as the other packs; the dashed border brightens a step further */
   .pack.soon:hover .preview {
-    transform: none;
-    box-shadow: none;
-  }
-  .pack.soon:hover .buy {
-    transform: none;
+    border-color: var(--subtle);
   }
   @media (prefers-reduced-motion: reduce) {
     .soon .preview {

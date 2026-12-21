@@ -47,7 +47,7 @@ export const packs: Pack[] = [
     wallpapers: [
       { name: 'Loyal Commander', src: 'images/wallpapers/loyal-commander.jpg' },
       { name: 'Last One Standing', src: 'images/wallpapers/last-one-standing.jpg' },
-      { name: 'Wallpaper 3' },
+      { name: 'The Final Gate', src: 'images/wallpapers/the-final-gate.jpg' },
       { name: 'Wallpaper 4' },
       { name: 'Wallpaper 5' },
     ],
