@@ -285,11 +285,40 @@ const photos: { tilt: number; src?: string }[] = [
     background: var(--card);
     color: var(--fg);
     overflow: hidden;
+    position: relative;
+    transition:
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out),
+      border-color 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out);
   }
   .wp-card:hover {
     border-color: var(--line3);
     background: var(--card-h);
     color: var(--fg);
+    transform: translateY(-4px);
+    box-shadow:
+      0 32px 64px -32px rgba(0, 0, 0, 0.75),
+      0 0 0 1px color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  :global(.t-light) .wp-card:hover {
+    box-shadow:
+      0 32px 64px -32px rgba(0, 0, 0, 0.18),
+      0 0 0 1px color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  /* soft accent glow in the top-right corner, fades in on hover */
+  .wp-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(600px circle at 80% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .wp-card:hover::before {
+    opacity: 1;
   }
 
   .wp-text {
@@ -338,10 +367,6 @@ const photos: { tilt: number; src?: string }[] = [
     color: var(--bg);
     font-size: 14px;
     font-weight: 500;
-    transition: opacity 0.2s;
-  }
-  .wp-card:hover .wp-cta {
-    opacity: 0.85;
   }
   .wp-cta span {
     transition: transform 0.3s var(--ease-out);
@@ -366,11 +391,23 @@ const photos: { tilt: number; src?: string }[] = [
     border: 1px solid var(--line2);
     background: var(--tile);
     box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.75);
+    transition:
+      transform 0.6s var(--ease-out),
+      box-shadow 0.6s var(--ease-out);
   }
   :global(.t-light) .wp-main {
     box-shadow:
       0 2px 4px rgba(0, 0, 0, 0.05),
       0 30px 50px -24px rgba(0, 0, 0, 0.3);
+  }
+  .wp-card:hover .wp-main {
+    transform: scale(1.015) rotate(-0.4deg);
+    box-shadow: 0 40px 70px -28px rgba(0, 0, 0, 0.85);
+  }
+  :global(.t-light) .wp-card:hover .wp-main {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 40px 70px -28px rgba(0, 0, 0, 0.18);
   }
   .wp-slide {
     position: absolute;
@@ -515,6 +552,11 @@ const photos: { tilt: number; src?: string }[] = [
     border-color: var(--line3);
   }
   @media (prefers-reduced-motion: reduce) {
+    .wp-card:hover,
+    .wp-card:hover .wp-main,
+    .wp-card:hover .wp-cta span {
+      transform: none;
+    }
     .wp-slide,
     .wp-name,
     .wp-tile {
