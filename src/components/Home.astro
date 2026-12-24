@@ -569,8 +569,19 @@ const photos: { tilt: number; src?: string }[] = [
   }
 
   @media (max-width: 640px) {
+    /* let the headline flow instead of leaving "Building" alone on its line */
+    .statement {
+      white-space: normal;
+    }
+    /* photo strip: smaller photos so the next one peeks in and it's clear the strip swipes */
+    .photos {
+      gap: 16px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+    }
     .photo {
-      flex-basis: 150px;
+      flex: 0 0 calc((100vw - 40px) * 0.42);
+      scroll-snap-align: start;
     }
   }
 </style>

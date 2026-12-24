@@ -230,4 +230,12 @@ const projects: Project[] = [
     background: #f5c26b;
     box-shadow: 0 0 0 3px rgba(245, 194, 107, 0.15);
   }
+
+  /* Phones: the page side padding drops to ~20px, so the hover pad must not stick out past it */
+  @media (max-width: 480px) {
+    .item {
+      margin: -20px;
+      padding: 20px;
+    }
+  }
 </style>
