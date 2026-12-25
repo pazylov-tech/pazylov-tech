@@ -4,6 +4,8 @@ import { asset, pagePath } from '../i18n/ui';
 import { packs, price } from '../data/packs';
 
 const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
+// Until a pack has a payment link (buyUrl), don't promise instant download.
+const canBuy = packs.some((p) => p.buyUrl);
 ---
 
 <Base lang="en" slug="wallpapers" title="Wallpaper packs">
@@ -14,7 +16,7 @@ const packUrl = (slug: string) => `${pagePath('en', 'wallpapers')}/${slug}`;
     <h1>Anime-styled wallpaper packs</h1>
     <p>
       Carefully crafted widescreen wallpapers, enhanced with AI and brought to life through custom compositions,
-      colors, and atmospheres. <strong>Instant download.</strong>
+      colors, and atmospheres. <strong>{canBuy ? 'Instant download.' : 'Available soon.'}</strong>
     </p>
   </div>
 
