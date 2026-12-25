@@ -17,7 +17,7 @@ const shots = pack.wallpapers.flatMap((w, i) => (w.src ? [{ i, name: w.name, src
 const details = [
   ['Includes', `${pack.count} desktop wallpapers`],
   ['Resolution', '4K · 16:10'],
-  ['Format', 'ZIP, instant download'],
+  ['Format', pack.buyUrl ? 'ZIP, instant download' : 'ZIP archive'],
   ['License', 'Personal use only'],
 ];
 ---
@@ -84,8 +84,8 @@ const details = [
               Buy now
             </a>
           ) : (
-            <span class="buy" title="Coming soon">
-              Buy now
+            <span class="buy soon" title="Payments are coming soon">
+              Soon
             </span>
           )
         }
@@ -563,8 +563,16 @@ const details = [
     color: var(--bg);
     opacity: 0.85;
   }
-  span.buy {
+  /* No payment link yet: the same button, labelled "Soon", with a light hover */
+  .buy.soon {
     cursor: default;
+    transition:
+      opacity 0.25s var(--ease-out),
+      transform 0.3s var(--ease-out);
+  }
+  .buy.soon:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
   }
   .desc {
     margin: 0;
