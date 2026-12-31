@@ -29,27 +29,25 @@ export const packs: Pack[] = [
   {
     slug: 'jujutsu-kaisen',
     name: 'Jujutsu Kaisen',
-    count: 4,
-    description: 'Four scenes from Jujutsu Kaisen, reimagined as widescreen wallpapers for your laptop and desktop.',
+    count: 3,
+    description: 'Three scenes from Jujutsu Kaisen, reimagined as widescreen wallpapers for your laptop and desktop.',
     wallpapers: [
       { name: 'The Strongest', src: 'images/wallpapers/the-strongest.jpg' },
       { name: 'Cursed Bloom', src: 'images/wallpapers/cursed-bloom.jpg' },
       { name: 'Honored One', src: 'images/wallpapers/honored-one.jpg' },
-      { name: 'After the Rain', src: 'images/wallpapers/after-the-rain.jpg' },
     ],
   },
   {
     slug: 'solo-leveling',
     name: 'Solo Leveling',
-    count: 4,
-    description: 'Four scenes from Solo Leveling, reimagined as widescreen wallpapers for your laptop and desktop.',
+    count: 3,
+    description: 'Three scenes from Solo Leveling, reimagined as widescreen wallpapers for your laptop and desktop.',
     wallpapers: [
       { name: 'Loyal Commander', src: 'images/wallpapers/loyal-commander.jpg' },
       { name: 'Last One Standing', src: 'images/wallpapers/last-one-standing.jpg' },
       { name: 'After Hours', src: 'images/wallpapers/after-hours.jpg' },
-      { name: 'The Final Gate', src: 'images/wallpapers/the-final-gate.jpg' },
     ],
   },
   // Teaser for the next pack: give it a name, slug and wallpapers and drop `soon` when it is ready.
-  { name: 'Next pack', count: 4, wallpapers: [], soon: true },
+  { name: 'Next pack', count: 3, wallpapers: [], soon: true },
 ];
