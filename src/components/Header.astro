@@ -3,7 +3,7 @@ import { pagePath, useTranslations, type Lang, type PageSlug } from '../i18n/ui'
 
 interface Props {
   lang: Lang;
-  slug: PageSlug;
+  slug?: PageSlug;
 }
 
 const { lang, slug } = Astro.props;

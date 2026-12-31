@@ -5,11 +5,12 @@ import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { asset, pagePath, useTranslations, type Lang, type PageSlug } from '../i18n/ui';
+import { asset, useTranslations, type Lang, type PageSlug } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  slug: PageSlug;
+  /** Which nav item to highlight; leave out on pages outside the nav (e.g. 404). */
+  slug?: PageSlug;
   /** Page title; the site name is added after it. Omit on the home page. */
   title?: string;
   description?: string;
@@ -20,7 +21,8 @@ const t = useTranslations(lang);
 const siteName = 'pazylov-tech';
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const desc = description ?? t('site.description');
-const canonical = new URL(pagePath(lang, slug), Astro.site);
+// The real URL of this page (pack pages share the 'wallpapers' slug, so the slug alone isn't enough)
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>

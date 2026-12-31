@@ -51,7 +51,7 @@ const education = [
               <path fill="currentColor" fill-rule="evenodd" d={icons.email} />
             </svg>
           </span>
-          <span class="label">{email}</span>
+          <span class="label">{email.split('@')[0]}<wbr />@{email.split('@')[1]}</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </nav>
