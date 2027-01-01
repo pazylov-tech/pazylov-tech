@@ -20,4 +20,4 @@ I'm **Toichubek Pazylov**, a Software Engineering graduate of the **American Uni
 
 📍 Focused on **ReadMeet** · 💼 Open to collaborations and iOS projects
 
-> 🌐 Building my personal digital space: **pazylov-tech** (coming soon)
+> 🌐 My personal website: [**pazylov.pages.dev**](https://pazylov.pages.dev)
