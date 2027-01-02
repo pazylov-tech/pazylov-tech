@@ -39,12 +39,12 @@ const wallpapers = [
 ];
 
 // Photo strip: each slot has its own tilt; slots without src stay placeholders.
-const photos: { tilt: number; src?: string }[] = [
-  { tilt: -3, src: 'images/home/photo-1.jpg' },
-  { tilt: 2, src: 'images/home/photo-2.jpg' },
-  { tilt: -1.5, src: 'images/home/photo-3.jpg' },
-  { tilt: 2.5, src: 'images/home/photo-4.jpg' },
-  { tilt: -2, src: 'images/home/photo-5.jpg' },
+const photos: { tilt: number; src?: string; alt?: string }[] = [
+  { tilt: -3, src: 'images/home/photo-1.jpg', alt: 'Selfie of Toichubek in a leather jacket, with autumn trees behind him' },
+  { tilt: 2, src: 'images/home/photo-2.jpg', alt: 'Airplane wing seen from a window seat, high above the sea' },
+  { tilt: -1.5, src: 'images/home/photo-3.jpg', alt: 'Desk setup from above: a monitor, a laptop and a keyboard on a grey felt desk mat by a window' },
+  { tilt: 2.5, src: 'images/home/photo-4.jpg', alt: 'Toichubek sitting on white marble steps below large columns' },
+  { tilt: -2, src: 'images/home/photo-5.jpg', alt: 'American University of Central Asia campus at sunset' },
 ];
 ---
 
@@ -96,7 +96,7 @@ const photos: { tilt: number; src?: string }[] = [
     photos.map((photo, i) => (
       <div class="photo" style={`--tilt: ${photo.tilt}deg`}>
         {photo.src ? (
-          <img src={asset(photo.src)} alt="" width="640" height="853" loading="lazy" />
+          <img src={asset(photo.src)} alt={photo.alt ?? ''} width="640" height="853" loading="lazy" />
         ) : (
           `${t('home.photo')} ${i + 1}`
         )}
