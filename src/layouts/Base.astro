@@ -19,7 +19,9 @@ interface Props {
 const { lang, slug, title, description } = Astro.props;
 const t = useTranslations(lang);
 const siteName = 'pazylov-tech';
-const fullTitle = title ? `${title} · ${siteName}` : siteName;
+// Home has no title of its own: use the name, so Google and link previews show who this is.
+const homeTitle = 'Toichubek Pazylov · Software Engineer';
+const fullTitle = title ? `${title} · ${siteName}` : homeTitle;
 const desc = description ?? t('site.description');
 // The real URL of this page (pack pages share the 'wallpapers' slug, so the slug alone isn't enough)
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -42,7 +44,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(asset('icon-512.png'), Astro.site)} />
+    <!-- Link preview card (Telegram, iMessage, LinkedIn, X...): 1200x630 cover -->
+    <meta property="og:image" content={new URL(asset('og-cover.png'), Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="pazylov-tech: Toichubek Pazylov, software engineer in Bishkek" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="en_US" />
 
     <meta name="theme-color" content="#0b0b0c" />
